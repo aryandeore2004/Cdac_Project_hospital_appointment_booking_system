@@ -1,0 +1,4 @@
+# Always use LF line endings in the repository (avoids CRLF problems between Windows, Linux and Docker)
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
