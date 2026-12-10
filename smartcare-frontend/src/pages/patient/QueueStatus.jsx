@@ -9,7 +9,8 @@ import { myQueueStatus } from "@/services/queueService";
 import { POLL_MS } from "@/config";
 import { tokenCode } from "@/utils/format";
 
-// Screen 07 - Queue status (auto-refreshes every few seconds)
+// Screen 07 
+// Patient-facing queue status screen with periodic data synchronization.
 export default function QueueStatus() {
   const { data: q, loading, error, reload } = useFetch(myQueueStatus, [], POLL_MS);
 
@@ -39,6 +40,7 @@ export default function QueueStatus() {
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 via-brand-700 to-brand-500 p-6 text-white shadow-lg sm:p-8">
             <div className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-white/10" />
             <p className="text-sm font-medium text-white/80">Your token number</p>
+             {/* Format the backend token number for consistent UI presentation. */}
             <p className="mt-1 text-6xl font-bold tracking-tight tabular-nums sm:text-7xl">
               {tokenCode(q.token_number)}
             </p>
@@ -65,7 +67,7 @@ export default function QueueStatus() {
               value={q.queue_status === "IN_ROOM" ? "Now" : `${q.estimated_wait} min`}
             />
           </StatGrid>
-
+{/* Supports immediate synchronization without waiting for the polling interval. */}
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={reload}>
               <RefreshCw className="size-4" aria-hidden="true" />
