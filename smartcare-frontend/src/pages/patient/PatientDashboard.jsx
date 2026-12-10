@@ -22,10 +22,13 @@ import { firstName, fmtDate, fmtTime } from "@/utils/format";
 const UPCOMING = ["BOOKED", "CHECKED_IN"];
 
 // Screen 03 - Patient dashboard
+// Provides an overview of appointment activity and quick access to patient actions.
 export default function PatientDashboard() {
+  // Retrieve the authenticated user's information from the global auth context
   const { user } = useAuth();
   const navigate = useNavigate();
   const { data, loading, error } = useFetch(myAppointments);
+    // Normalize the API response to an empty array to safely handle missing data.
   const list = data || [];
   const upcoming = list.filter((a) => UPCOMING.includes(a.status));
   const next = upcoming[0]; // list is sorted by date/time ascending
@@ -60,6 +63,7 @@ export default function PatientDashboard() {
               Next appointment
             </div>
             {next ? (
+              // Upcoming appointment exists: display its details and queue navigation.
               <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div className="min-w-0 space-y-3">
                   <div>
@@ -80,12 +84,14 @@ export default function PatientDashboard() {
                     <StatusBadge status={next.status} />
                   </div>
                 </div>
+                  {/* Redirect the patient to the live queue status screen. */}
                 <Button variant="primary" onClick={() => navigate("/patient/queue")}>
                   <Ticket className="size-4" aria-hidden="true" />
                   View queue
                 </Button>
               </div>
             ) : (
+          // Empty state: guide patients to book their first or next appointment.
               <div className="flex flex-col items-center gap-3 px-5 py-10 text-center">
                 <p className="text-sm text-muted">You have no upcoming appointments.</p>
                 <Button variant="primary" onClick={() => navigate("/patient/book")}>
