@@ -14,7 +14,7 @@ SmartCare is a healthcare management application designed to simplify patient ap
 - React, Vite, Tailwind CSS
 - JavaScript, Axios, React Router
 - Spring Boot, MySQL, ASP.NET Core (planned)
-- Docker
+- Docker.
 
 ## Future Enhancements
 - Integrate real Spring Boot microservices and MySQL database.
