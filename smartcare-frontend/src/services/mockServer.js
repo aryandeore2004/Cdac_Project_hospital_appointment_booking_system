@@ -8,6 +8,7 @@ import buildSeed from "@/mockData";
 import { STORAGE } from "@/config";
 import { DAYS, dayName, m2t, t2m, t5, todayISO } from "@/utils/format";
 
+//key used to store mock databse in browser local storage
 const KEY = "smartcare_mock_db_v1";
 const PK = {
   users: "user_id",
@@ -33,6 +34,7 @@ let db = (() => {
   }
   return buildSeed();
 })();
+//Persist the updated mock database in local storage as JSON string.
 const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(db));
@@ -58,6 +60,7 @@ const need = (x, msg = "Not found") => {
 };
 const find = (t, id) => db[t].find((r) => r[PK[t]] === Number(id));
 const nextId = (t) => db[t].reduce((m, r) => Math.max(m, r[PK[t]]), 0) + 1;
+//Retrieves the currently logged-in user's information from localStorage.
 const me = () => {
   try {
     return JSON.parse(localStorage.getItem(STORAGE.user));
@@ -66,6 +69,7 @@ const me = () => {
   }
 };
 const nowISO = () => new Date().toISOString();
+//wraps mock operations in Promises to stmulate asynchronous API request.
 const wrap =
   (fn) =>
   (...a) =>
