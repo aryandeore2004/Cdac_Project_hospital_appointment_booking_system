@@ -10,7 +10,7 @@ import { ConfirmModal } from "@/components/Modal";
 import useFetch from "@/hooks/useFetch";
 import { myAppointments, cancelAppointment } from "@/services/appointmentService";
 import { apptCode, fmtDate, fmtTime, getErrMsg } from "@/utils/format";
-
+// Maps appointment categories to their corresponding backend statuses.
 const TABS = {
   Upcoming: ["BOOKED", "CHECKED_IN"],
   Past: ["COMPLETED", "NO_SHOW"],
@@ -18,7 +18,11 @@ const TABS = {
 };
 
 // Screen 06 - My appointments
+// Allows patients to view, categorize, and cancel eligible appointments.
 export default function MyAppointments() {
+
+    // Fetch the authenticated patient's appointments and expose reload
+  // to synchronize the list after appointment-related operations.
   const { data, loading, error, reload } = useFetch(myAppointments);
   const [tab, setTab] = useState("Upcoming");
   const [target, setTarget] = useState(null); // appointment being cancelled
