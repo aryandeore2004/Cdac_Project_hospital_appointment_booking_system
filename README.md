@@ -26,7 +26,7 @@ SmartCare is a healthcare management application designed to simplify patient ap
 ## Team Members
 - **Aryan:** Shared UI, Doctor and Queue Management
 - **Omkar:** Authentication and Patient Management
-- **Purva:** Admin Management
+- **Purva:** Admin Management.
 - **Anushka:** Mock Backend, API Support and Receptionist Management
 
 ## Getting Started
